@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Jogo do Igor</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background-color: black;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .scene {
+      display: none;
+      margin-top: 20px;
+    }
+    .visible {
+      display: block;
+    }
+    button {
+      background: darkred;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: red;
+    }
+    .pista {
+      display: block;
+      margin: 15px auto;
+      padding: 10px;
+      width: 220px;
+      border: 1px solid white;
+      cursor: pointer;
+      background: #111;
+    }
+    .pista:hover {
+      background: #222;
+    }
+    blockquote {
+      border-left: 3px solid red;
+      padding-left: 10px;
+      margin: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<h1>O Jogo do Igor</h1>
+<p>Andreza... o jogo começou.</p>
+
+<!-- Parte 1 -->
+<div id="parte1" class="scene visible">
+  <p>Você está na mansão de Eduardo Viana.<br>
+  Ele foi encontrado morto... e você sente que Igor está por trás.</p>
+  <p>Você vê 3 pistas no local:</p>
+  <button class="pista" onclick="mostrarPista1()">Carta estranha</button>
+  <button class="pista" onclick="mostrarPista2()">Pegadas</button>
+  <button class="pista" onclick="mostrarPista3()">Piano</button>
+  <p id="msg1"></p>
+  <button onclick="avancarParaParte2()">Ir para o próximo local</button>
+</div>
+
+<!-- Parte 2 -->
+<div id="parte2" class="scene">
+  <p>Andreza... você achou que tinha acabado?<br>
+  Agora está em um hotel abandonado. O quarto trancou atrás de você.</p>
+  <p>Você vê 3 objetos:</p>
+  <button class="pista" onclick="mostrarParte2Pista1()">Espelho quebrado</button>
+  <button class="pista" onclick="mostrarParte2Pista2()">Caixa de música</button>
+  <button class="pista" onclick="mostrarParte2Pista3()">Celular 5%</button>
+  <p id="msg2"></p>
+
+  <h3>Você olha para o teto e vê uma grelha com cadeado de 4 dígitos.</h3>
+  <input type="text" id="codigo" placeholder="Digite o código" maxlength="4">
+  <button onclick="verificarCodigo()">Abrir</button>
+  <p id="resultadoCodigo"></p>
+</div>
+
+<!-- Final da Parte 2 -->
+<div id="final2" class="scene">
+  <h2>Você abriu a grelha!</h2>
+  <p>Dentro há uma foto antiga de Igor com Eduardo Viana<br>
+  e um pendrive criptografado com uma mensagem:</p>
+  <blockquote>
+    "O passado nunca morre.<br>
+    O próximo será quem você mais confia."
+  </blockquote>
+  <p>Uma nova mensagem aparece na parede: <b>"Suba para o último andar..."</b></p>
+  <button onclick="avancarParaParte3()">Seguir para o último andar</button>
+</div>
+
+<!-- Parte 3 -->
+<div id="parte3" class="scene">
+  <h2>Último Andar - Confronto Final</h2>
+  <p>Uma TV antiga liga sozinha. Igor aparece em vídeo:</p>
+  <blockquote>
+    "Andreza... lembra de mim?<br>
+    Eu era aquele garoto quieto na escola...<br>
+    Te amava em silêncio...<br>
+    Até descobrir que você riu de mim e me ignorou.<br>
+    Agora, todos que você toca sofrem..."
+  </blockquote>
+  <p>Ele continua:</p>
+  <blockquote>
+    "Você tem duas escolhas agora:<br>
+    1 - Fugir e nunca mais olhar para trás<br>
+    2 - Abrir a porta à esquerda e me encarar..."
+  </blockquote>
+  <button onclick="finalFuga()">Fugir</button>
+  <button onclick="finalConfronto()">Encarar Igor</button>
+</div>
+
+<!-- Finais -->
+<div id="finalFuga" class="scene">
+  <h2>Final: A Fuga</h2>
+  <p>Andreza foge pelas escadas de emergência.<br>
+  Mas a voz de Igor ecoa: <b>"Você pode correr... mas nunca vai esquecer."</b></p>
+  <p>Fim?</p>
+</div>
+
+<div id="finalConfronto" class="scene">
+  <h2>Final: O Confronto</h2>
+  <p>Andreza abre a porta... Igor está lá, com um sorriso frio.</p>
+  <blockquote>
+    "Finalmente... você veio até mim.  
+    Agora, podemos terminar nosso jogo cara a cara..."
+  </blockquote>
+  <p>O jogo termina em suspense.</p>
+</div>
+
+<script>
+  // --- Parte 1 ---
+  function mostrarPista1() {
+    document.getElementById('msg1').innerText = 
+      "A carta tem letras recortadas: 'ELE MERECEU'";
+  }
+  function mostrarPista2() {
+    document.getElementById('msg1').innerText = 
+      "As pegadas estão borradas... parecem falsas.";
+  }
+  function mostrarPista3() {
+    document.getElementById('msg1').innerText = 
+      "O piano toca sozinho uma nota... é Igor deixando sua marca.";
+  }
+  function avancarParaParte2() {
+    document.getElementById('parte1').classList.remove('visible');
+    document.getElementById('parte2').classList.add('visible');
+  }
+
+  // --- Parte 2 ---
+  function mostrarParte2Pista1() {
+    document.getElementById('msg2').innerText = 
+      "No espelho, ao contrário, lê-se: 'O CORPO NÃO ESTÁ AQUI'";
+  }
+  function mostrarParte2Pista2() {
+    document.getElementById('msg2').innerText = 
+      "A caixa toca 3 notas e dentro há metade de uma chave enferrujada.";
+  }
+  function mostrarParte2Pista3() {
+    document.getElementById('msg2').innerText = 
+      "O celular toca: 'Você só tem 5 minutos... olhe acima de você.'";
+  }
+
+  let tentativas = 0;
+  function verificarCodigo() {
+    const codigo = document.getElementById('codigo').value;
+    tentativas++;
+    if (codigo === "7352") {
+      document.getElementById('parte2').classList.remove('visible');
+      document.getElementById('final2').classList.add('visible');
+    } else if (tentativas >= 3) {
+      document.getElementById('resultadoCodigo').innerText = 
+        "Você falhou 3 vezes. Igor ri nas sombras... tente novamente.";
+      tentativas = 0;
+    } else {
+      document.getElementById('resultadoCodigo').innerText = "Código errado.";
+    }
+  }
+
+  // --- Parte 3 ---
+  function avancarParaParte3() {
+    document.getElementById('final2').classList.remove('visible');
+    document.getElementById('parte3').classList.add('visible');
+  }
+
+  function finalFuga() {
+    document.getElementById('parte3').classList.remove('visible');
+    document.getElementById('finalFuga').classList.add('visible');
+  }
+
+  function finalConfronto() {
+    document.getElementById('parte3').classList.remove('visible');
+    document.getElementById('finalConfronto').classList.add('visible');
+  }
+</script>
+
+</body>
+</html>
